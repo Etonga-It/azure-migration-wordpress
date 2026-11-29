@@ -38,4 +38,17 @@ module "keyvault" {
   mysql_admin_password = random_password.mysql_password.result
 }
 
+module "database" {
+  source = "./modules/database"
 
+  resource_group_name    = azurerm_resource_group.main.name
+  location               = azurerm_resource_group.main.location
+  server_name            = "mysql-wp-dev-${random_string.suffix.result}"
+  administrator_login    = "mysqladminun"
+  administrator_password = random_password.mysql_password.result
+  delegated_subnet_id    = module.network.subnet_ids["data"]
+  virtual_network_id     = module.network.vnet_id
+  sku_name               = "B_Standard_B1ms"
+  mysql_version          = "8.0.21"
+  storage_size_gb        = 20
+}

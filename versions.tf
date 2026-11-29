@@ -15,6 +15,7 @@ provider "azurerm" {
   resource_providers_to_register = [
     "Microsoft.Network",
     "Microsoft.KeyVault",
+    "Microsoft.DBforMySQL",
   ]
 
   features {
