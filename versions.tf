@@ -16,6 +16,7 @@ provider "azurerm" {
     "Microsoft.Network",
     "Microsoft.KeyVault",
     "Microsoft.DBforMySQL",
+    "Microsoft.Compute",
   ]
 
   features {

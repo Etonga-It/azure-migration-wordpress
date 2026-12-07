@@ -52,3 +52,16 @@ module "database" {
   mysql_version          = "8.0.21"
   storage_size_gb        = 20
 }
+
+module "compute" {
+  source = "./modules/compute"
+
+  resource_group_name  = azurerm_resource_group.main.name
+  location             = azurerm_resource_group.main.location
+  vm_name              = "vm-wp-dev"
+  vm_size              = "Standard_D2s_v3"
+  admin_username       = "wpadmin"
+  admin_ssh_public_key = file("~/.ssh/wp_key.pub")
+  subnet_id            = module.network.subnet_ids["web"]
+  key_vault_id         = module.keyvault.key_vault_id
+}
